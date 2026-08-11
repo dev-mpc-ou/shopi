@@ -1,0 +1,254 @@
+#breadscrumb {
+    font-size: 13px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 8px auto;
+}
+
+#breadscrumb>a {
+    color: rgb(2, 66, 130);
+}
+
+#detail-box {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    background-color: #fff;
+    padding: 8px;
+}
+
+#preview-box {
+    width: 480px;
+
+}
+
+#preview-box .preview-image {
+    aspect-ratio: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+#preview-box .preview-image img,
+#preview-box .image-list-box .image-list-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#preview-box .image-list-box-wrapper {
+    overflow: hidden;
+    margin-top: 8px;
+    position: relative;
+}
+
+#image-list-prev,
+#image-list-next {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.256);
+    color: #fff;
+    font-size: 20px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+#image-list-prev {
+    top: calc(50% - 15px);
+    left: 0px;
+
+}
+
+#image-list-next {
+    top: calc(50% - 15px);
+    right: 0px;
+}
+
+#preview-box .image-list-box {
+    display: flex;
+}
+
+#preview-box .image-list-box .image-list-item {
+    width: calc(20% - 4px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    margin-right: 4px;
+    flex-shrink: 0;
+}
+
+#preview-box .image-list-box .image-list-item:hover {
+    border: 2px solid #ee4d2d;
+}
+/* ------------- */
+#detail-info-box {
+    flex: 1;
+    padding: 1rem;
+}
+
+.product-title h3 {
+    font-weight: normal;
+}
+
+.product-title {
+    margin-bottom: 12px;
+}
+
+.stat-box {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.stats {
+    display: flex;
+    align-items: center;
+}
+
+.stat-item {
+    margin-right: 16px;
+    padding-right: 16px;
+    border-right: 1px solid #d8d8d8;
+}
+
+.stat-item i {
+    color: rgb(254, 153, 13);
+}
+
+.stat-item span:nth-child(2) {
+    color: #666;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-box button {
+    outline: none;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.price-box {
+    background-color: #eee;
+    color: #ee4d2d;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.price-box .price {
+    font-size: 32px ;
+}
+
+/* .selection-box {
+
+} */
+
+.selection-item {
+    display: flex;
+    margin-bottom: 24px;
+}
+
+.selection-item > span {
+    width: 150px;
+    color: #666;
+}
+
+.selection-item > div > span {
+    color: #0c8c6c;
+}
+
+.select-btn {
+    display: inline-block;
+    border: 1px solid #bcbcbc ;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    margin-right: 0.2rem;    
+    position: relative;
+    overflow: hidden;
+}
+
+.select-btn.checked {
+    border: 1px solid #ee4d2d ;
+    color: #ee4d2d;
+
+}
+
+.select-btn::before {
+    display: none;
+    content: "✓";
+    position: absolute;
+    bottom: -3px;
+    right: 0;
+    color: #fff;
+    z-index: 1;
+}
+
+.select-btn::after {
+    display: none;
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    right: -5px;
+    background-color: #ee4d2d;
+    width: 20px;
+    height: 40px;
+    rotate: 45deg;
+}
+
+.select-btn.checked::after,
+.select-btn.checked::before {
+    display: block;
+}
+
+.quantity-box {
+    display: flex;
+    height: 36px;
+    border: 1px solid #bcbcbc;
+}
+
+.quantity-box > button {
+    aspect-ratio: 1;
+    outline: none;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.quantity-box > input {
+    outline: none;
+    border: none;
+    text-align: center;
+    border-right: 1px solid #bcbcbc;
+    border-left: 1px solid #bcbcbc;
+    width: 48px;
+}
+
+.checkout-box {
+    display: flex;
+    gap: 12px;
+}
+
+.add-cart-btn {
+    border: 1px solid #ee4d2d ;
+    background-color: #fff5f3;
+    color: #ee4d2d;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    margin-right: 0.2rem;    
+}
+
+.buy-with-btn {
+    border: 1px solid #ee4d2d ;
+    background-color: #ee4d2d;
+    color: #fff;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    margin-right: 0.2rem;    
+}
