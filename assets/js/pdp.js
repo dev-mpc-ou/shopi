@@ -18,8 +18,20 @@ function initEvent() {
     })
 }
 
+const previewImage = document.querySelector(".preview-image img");
+const thumbnails = document.querySelectorAll(".image-list-item img");
+
+function updatePreviewImage() {
+    thumbnails.forEach((thumbnail) => { 
+        thumbnail.addEventListener("mouseover",  () => {
+            previewImage.src = thumbnail.src
+        });
+    });
+}
+
 function main() {
-    initEvent()
+    initEvent();
+    updatePreviewImage();
 }
 
 document.addEventListener("DOMContentLoaded", main) 
