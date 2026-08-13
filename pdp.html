@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/initDOM.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bundle-section {
+            background: #fff;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .bundle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .bundle-title {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .bundle-more {
+            color: #ee4d2d;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .bundle-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-product {
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        .plus-sign {
+            font-size: 24px;
+            color: #888;
+            margin: 0 15px;
+        }
+
+        .addon-products {
+            display: flex;
+            gap: 15px;
+            flex-grow: 1;
+            overflow-x: auto;
+        }
+
+        .product-card {
+            width: 150px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(255, 212, 36, 0.9);
+            color: #ee4d2d;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 4px;
+        }
+
+        .product-name {
+            font-size: 13px;
+            line-height: 1.3;
+            height: 34px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .addon-tag {
+            background-color: #ee4d2d;
+            color: white;
+            font-size: 10px;
+            padding: 1px 3px;
+            border-radius: 2px;
+            margin-right: 4px;
+        }
+
+        .variant-selector {
+            margin-bottom: 8px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            accent-color: #ee4d2d;
+            margin-right: 4px;
+        }
+
+        .select-box {
+            border: 1px solid #e0e0e0;
+            border-radius: 2px;
+            padding: 2px 4px;
+            font-size: 11px;
+            color: #555;
+            background: #fff;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .price-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .original-price {
+            font-size: 12px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .current-price {
+            font-size: 14px;
+            color: #ee4d2d;
+            font-weight: 500;
+        }
+
+        .bundle-summary {
+            width: 200px;
+            border-left: 1px solid #f0f0f0;
+            padding-left: 20px;
+            margin-left: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .total-price {
+            color: #ee4d2d;
+            font-weight: 500;
+        }
+
+        .savings-row {
+            font-size: 12px;
+            color: #757575;
+            margin-bottom: 15px;
+        }
+
+        .savings-price {
+            color: #ee4d2d;
+        }
+
+        .btn-add-cart {
+            background-color: rgba(255, 87, 34, 0.1);
+            border: 1px solid #ee4d2d;
+            color: #ee4d2d;
+            padding: 10px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-add-cart:hover {
+            background-color: rgba(255, 87, 34, 0.15);
+        }
+
+        .shop-section {
+            background: #fff;
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .shop-profile {
+            display: flex;
+            align-items: center;
+            width: 350px;
+            padding-right: 20px;
+            border-right: 1px solid #f0f0f0;
+        }
+
+        .shop-avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            margin-right: 15px;
+            padding: 2px;
+        }
+
+        .shop-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .preferred-badge {
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ee4d2d;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+
+        .shop-info-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .online-status {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #26aa99;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+
+        .shop-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-chat {
+            background-color: rgba(255, 87, 34, 0.1);
+            border: 1px solid #ee4d2d;
+            color: #ee4d2d;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-view-shop {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            color: #555;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .shop-stats {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px 30px;
+            padding-left: 30px;
+            font-size: 13px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            color: #757575;
+        }
+
+        .stat-value {
+            color: #ee4d2d;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="header-container">
+
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="bundle-section">
+                <div class="bundle-header">
+                    <h3 class="bundle-title">Ưu đãi bổ sung</h3>
+                    <a href="#" class="bundle-more">Xem Thêm &gt;</a>
+                </div>
+
+                <div class="bundle-content">
+                    <div class="main-product">
+                        <div class="image-wrapper">
+                            <img src="https://down-vn.img.susercontent.com/file/vn-11134258-81ztc-mrprlwt0jy8890.webp" alt="Mèo Hoàng thượng">
+                        </div>
+                        <div class="product-name">[Bán Chạy] Gấu bông Mèo Hoàng thượng nằm...</div>
+                        <div class="variant-selector">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked disabled>
+                                <select class="select-box">
+                                    <option>Mèo Hoàng thượng, 40cm</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="price-box">
+                            <span class="current-price">325.000₫</span>
+                        </div>
+                    </div>
+
+                    <div class="plus-sign">+</div>
+
+                    <div class="addon-products">
+
+                        <div class="product-card">
+                            <div class="image-wrapper">
+                                <span class="discount-badge">-20%</span>
+                                <img src="https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mqx1wr0nf8jq74@resize_w640_nl.webp" alt="Bò sữa">
+                            </div>
+                            <div class="product-name"><span class="addon-tag">Add-On</span>Gấu Bông Heo Sữa Mặc Đồ Bò
+                                Sữa...</div>
+                            <div class="variant-selector">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="addon-checkbox" data-price="164000"
+                                        data-original="205000" checked>
+                                    <select class="select-box">
+                                        <option>Bò sữa, 35cm</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="price-box">
+                                <span class="original-price">205.000₫</span>
+                                <span class="current-price">164.000₫</span>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="image-wrapper">
+                                <span class="discount-badge">-20%</span>
+                                <img src="https://down-vn.img.susercontent.com/file/vn-11134258-81ztc-mrprlwt0jy8890.webp" alt="Mặt tròn">
+                            </div>
+                            <div class="product-name"><span class="addon-tag">Add-On</span>[Bán Chạy] Gấu bông Mặt tròn
+                                Mèo...</div>
+                            <div class="variant-selector">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="addon-checkbox" data-price="216000"
+                                        data-original="270000" checked>
+                                    <select class="select-box">
+                                        <option>Mèo HT, 50cm</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="price-box">
+                                <span class="original-price">270.000₫</span>
+                                <span class="current-price">216.000₫</span>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="image-wrapper">
+                                <span class="discount-badge">-20%</span>
+                                <img src="https://down-vn.img.susercontent.com/file/vn-11134258-81ztc-mrprlwt0jy8890.webp" alt="Gấu We Bare">
+                            </div>
+                            <div class="product-name"><span class="addon-tag">Add-On</span>[Bán Chạy] Gấu bông ❤️ WE
+                                BARE...</div>
+                            <div class="variant-selector">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="addon-checkbox" data-price="208000"
+                                        data-original="260000" checked>
+                                    <select class="select-box">
+                                        <option>Nâu, 60cm</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="price-box">
+                                <span class="original-price">260.000₫</span>
+                                <span class="current-price">208.000₫</span>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="image-wrapper">
+                                <span class="discount-badge">-20%</span>
+                                <img src="https://down-vn.img.susercontent.com/file/vn-11134258-81ztc-mrprlwt0jy8890.webp" alt="Penguin">
+                            </div>
+                            <div class="product-name"><span class="addon-tag">Add-On</span>Gấu Bông Cánh cụt Penguin
+                                Hồng Xan...</div>
+                            <div class="variant-selector">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="addon-checkbox" data-price="464000"
+                                        data-original="580000" checked>
+                                    <select class="select-box">
+                                        <option>Hồng, 65cm</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="price-box">
+                                <span class="original-price">580.000₫</span>
+                                <span class="current-price">464.000₫</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="bundle-summary">
+                        <div class="summary-row">
+                            <span>Tổng cộng:</span>
+                            <span class="total-price" id="total-price">1.377.000₫</span>
+                        </div>
+                        <div class="savings-row">
+                            <span>Tiết kiệm </span>
+                            <span class="savings-price" id="savings-price">263.000₫</span>
+                        </div>
+                        <button class="btn-add-cart">
+                            <i class="fa-solid fa-cart-plus"></i> Thêm Vào Giỏ Hàng
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="shop-section">
+                <div class="shop-profile">
+                    <div class="shop-avatar">
+                        <img src="https://down-ws-vn.img.susercontent.com/643156d3a6fe1d4019ff63126df2657a_tn.webp" alt="Avatar Shop">
+                        <span class="preferred-badge">Yêu thích</span>
+                    </div>
+                    <div>
+                        <div class="shop-info-name">gaushop.vn</div>
+                        <div class="online-status">
+                            <span class="status-dot"></span> Trực tuyến
+                        </div>
+                        <div class="shop-buttons">
+                            <button class="btn-chat">
+                                <i class="fa-regular fa-comments"></i> Trò Chuyện Ngay
+                            </button>
+                            <button class="btn-view-shop">
+                                <i class="fa-regular fa-store"></i> Xem Cửa Hàng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shop-stats">
+                    <div class="stat-item">
+                        <span>Xếp Hạng</span>
+                        <span class="stat-value">5,6k</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Tỷ Lệ Phản Hồi</span>
+                        <span class="stat-value">99%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Đã Tham Gia</span>
+                        <span class="stat-value">8 năm trước</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Sản Phẩm</span>
+                        <span class="stat-value">378</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Thời Gian Phản Hồi</span>
+                        <span class="stat-value">trong vòng vài giờ</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Người Theo Dõi</span>
+                        <span class="stat-value">17,9k</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </main>
+
+    <footer id="footer">
+
+    </footer>
+
+
+</body>
+
+</html>
